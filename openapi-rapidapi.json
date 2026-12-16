@@ -1,0 +1,527 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MarketPulse & Arbitrage Intelligence API",
+    "description": "High-speed, zero-browser JSON intelligence APIs covering Polymarket vs Kalshi cross-venue prediction arbitrage, Shopify App Store pain-point & niche gaps, Chrome Web Store SaaS acquisition intelligence, Steam Games revenue & review mining, Apple App Store review intelligence, and Global Football confirmed XI lineup shocks.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/polymarket-kalshi/arbitrage": {
+      "get": {
+        "tags": [
+          "Prediction Markets"
+        ],
+        "summary": "Live Polymarket vs Kalshi Cross-Venue Odds & Arbitrage",
+        "operationId": "get_prediction_arbitrage_v1_polymarket_kalshi_arbitrage_get",
+        "parameters": [
+          {
+            "name": "max_markets",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 400,
+              "minimum": 25,
+              "description": "Max active markets per venue",
+              "default": 150,
+              "title": "Max Markets"
+            },
+            "description": "Max active markets per venue"
+          },
+          {
+            "name": "min_divergence_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "maximum": 50.0,
+              "minimum": 0.0,
+              "description": "Minimum cross-venue probability spread %",
+              "default": 1.0,
+              "title": "Min Divergence Pct"
+            },
+            "description": "Minimum cross-venue probability spread %"
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Optional keyword filter (e.g. bitcoin, fed, election)",
+              "default": "",
+              "title": "Search"
+            },
+            "description": "Optional keyword filter (e.g. bitcoin, fed, election)"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Category filter: all, crypto, politics, economics, sports, tech",
+              "default": "all",
+              "title": "Category"
+            },
+            "description": "Category filter: all, crypto, politics, economics, sports, tech"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/steam-games/intel": {
+      "get": {
+        "tags": [
+          "Gaming Intelligence"
+        ],
+        "summary": "Steam Games Revenue Estimate & Negative Review Pain-Point Analysis",
+        "operationId": "get_steam_intel_v1_steam_games_intel_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Search keyword (ignored if app_id is provided)",
+              "default": "roguelike",
+              "title": "Query"
+            },
+            "description": "Search keyword (ignored if app_id is provided)"
+          },
+          {
+            "name": "app_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Specific Steam AppID or store URL",
+              "default": "",
+              "title": "App Id"
+            },
+            "description": "Specific Steam AppID or store URL"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 12,
+              "minimum": 1,
+              "description": "Max games to analyze",
+              "default": 5,
+              "title": "Limit"
+            },
+            "description": "Max games to analyze"
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "2-letter Steam store country code",
+              "default": "us",
+              "title": "Country"
+            },
+            "description": "2-letter Steam store country code"
+          },
+          {
+            "name": "max_reviews",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 60,
+              "minimum": 5,
+              "description": "Negative reviews to mine per game",
+              "default": 25,
+              "title": "Max Reviews"
+            },
+            "description": "Negative reviews to mine per game"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/appstore/intel": {
+      "get": {
+        "tags": [
+          "Mobile App Intelligence"
+        ],
+        "summary": "Apple App Store Search / Charts & Review Pain-Point Intelligence",
+        "operationId": "get_appstore_intel_v1_appstore_intel_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "App Store search keyword",
+              "default": "habit tracker",
+              "title": "Query"
+            },
+            "description": "App Store search keyword"
+          },
+          {
+            "name": "chart",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Optional chart instead of search: topfree, toppaid, topgrossing",
+              "default": "",
+              "title": "Chart"
+            },
+            "description": "Optional chart instead of search: topfree, toppaid, topgrossing"
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "2-letter country code (us, gb, tr, de, jp...)",
+              "default": "us",
+              "title": "Country"
+            },
+            "description": "2-letter country code (us, gb, tr, de, jp...)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 12,
+              "minimum": 1,
+              "description": "Max apps to analyze",
+              "default": 5,
+              "title": "Limit"
+            },
+            "description": "Max apps to analyze"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/football/lineup-shock": {
+      "get": {
+        "tags": [
+          "Sports Intelligence"
+        ],
+        "summary": "Global Football Fixtures, Confirmed Lineups, Missing Top-Scorer Shocks & Live xG",
+        "operationId": "get_football_lineup_shock_v1_football_lineup_shock_get",
+        "parameters": [
+          {
+            "name": "leagues",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated ESPN soccer league slugs",
+              "default": "eng.1,esp.1,ita.1,ger.1,uefa.champions",
+              "title": "Leagues"
+            },
+            "description": "Comma-separated ESPN soccer league slugs"
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Date: today, tomorrow, or YYYYMMDD",
+              "default": "today",
+              "title": "Date"
+            },
+            "description": "Date: today, tomorrow, or YYYYMMDD"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 30,
+              "minimum": 1,
+              "description": "Max matches to enrich",
+              "default": 12,
+              "title": "Limit"
+            },
+            "description": "Max matches to enrich"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/shopify-apps/intel": {
+      "get": {
+        "tags": [
+          "SaaS Market Intelligence"
+        ],
+        "summary": "Shopify App Store Niche Opportunity & Negative Review Pain-Point Intel",
+        "operationId": "get_shopify_app_intel_v1_shopify_apps_intel_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Shopify App Store search keyword",
+              "default": "wholesale pricing",
+              "title": "Query"
+            },
+            "description": "Shopify App Store search keyword"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10,
+              "minimum": 1,
+              "description": "Max Shopify apps to analyze",
+              "default": 5,
+              "title": "Limit"
+            },
+            "description": "Max Shopify apps to analyze"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/chrome-extensions/intel": {
+      "get": {
+        "tags": [
+          "SaaS Market Intelligence"
+        ],
+        "summary": "Chrome Web Store Extension Acquisition Score, Dev Email & Abandonment Intel",
+        "operationId": "get_chrome_ext_intel_v1_chrome_extensions_intel_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Chrome Web Store search keyword",
+              "default": "shopify spy",
+              "title": "Query"
+            },
+            "description": "Chrome Web Store search keyword"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10,
+              "minimum": 1,
+              "description": "Max Chrome extensions to analyze",
+              "default": 5,
+              "title": "Limit"
+            },
+            "description": "Max Chrome extensions to analyze"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://intel-rapidapi-hub.onrender.com",
+      "description": "Production Render Server"
+    }
+  ]
+}

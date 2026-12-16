@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: intel-rapidapi-hub
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: RAPIDAPI_PROXY_SECRET
+        sync: false
