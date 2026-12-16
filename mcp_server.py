@@ -1,7 +1,7 @@
 """Spec-compliant Streamable HTTP MCP Server for MarketPulse 6-in-1 Intelligence Hub.
 
 Exposes all 6 live intelligence engines as Model Context Protocol (MCP) tools
-with zero extra runtime dependencies, 5 free daily calls per IP for instant
+with zero extra runtime dependencies, 15 free daily calls per IP for instant
 evaluation, and unlimited access via Polar.sh ($19/mo) License Key validation.
 """
 from __future__ import annotations
@@ -22,7 +22,7 @@ MCP_PRO_CHECKOUT_URL = os.environ.get(
     "MCP_PRO_CHECKOUT_URL",
     "https://buy.polar.sh/polar_cl_MuOq8vRWSotTcDv0LJEYlZcwWhXyFUolwooL34cWQ37",
 )
-FREE_DAILY_LIMIT = int(os.environ.get("MCP_FREE_DAILY_LIMIT", "5"))
+FREE_DAILY_LIMIT = int(os.environ.get("MCP_FREE_DAILY_LIMIT", "15"))
 
 SERVER_INFO = {
     "name": "marketpulse-intelligence-mcp",
