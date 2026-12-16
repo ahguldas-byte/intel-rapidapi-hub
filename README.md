@@ -3,8 +3,10 @@
 Give Claude, Cursor, Windsurf, ChatGPT, and custom AI agents **live, browserless market & arbitrage intelligence** across 6 high-signal data sources — zero setup, instant Streamable HTTP MCP.
 
 - **Hosted MCP Endpoint (Streamable HTTP):** `https://intel-rapidapi-hub.onrender.com/mcp`
+- **Glama.ai Listing:** `https://glama.ai/mcp/connectors/com.onrender.intel-rapidapi-hub/market-pulse-and-arbitrage-intelligence-mcp`
 - **MCP Server Card:** `https://intel-rapidapi-hub.onrender.com/.well-known/mcp/server-card.json`
 - **RapidAPI Hub (REST):** `https://rapidapi.com/AhmetG%C3%BClda%C5%9F/api/marketpulse-arbitrage-intelligence-api`
+- **Apify Store Actors:** `https://apify.com/ahguldas`
 - **Pricing:** **5 Free live tool calls / day** (no key required) • **[MarketPulse MCP Pro — $19/mo Unlimited API Key](https://buy.polar.sh/polar_cl_MuOq8vRWSotTcDv0LJEYlZcwWhXyFUolwooL34cWQ37)**
 
 ---
