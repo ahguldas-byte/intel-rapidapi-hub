@@ -9,7 +9,9 @@ from typing import Any
 
 import httpx
 from fastapi import FastAPI, Header, HTTPException, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
+from mcp_server import create_mcp_router
 
 from engines.appstore import analyzer as appstore_analyzer
 from engines.appstore import client as appstore_client
@@ -31,12 +33,21 @@ CHROME_UA = (
 
 app = FastAPI(
     title="MarketPulse & Arbitrage Intelligence API",
-    version="1.0.0",
+    version="1.1.0",
     description=(
-        "High-speed, zero-browser JSON intelligence APIs covering Polymarket vs Kalshi cross-venue prediction arbitrage, "
+        "High-speed, zero-browser JSON intelligence APIs & Hosted MCP Server covering Polymarket vs Kalshi cross-venue prediction arbitrage, "
         "Shopify App Store pain-point & niche gaps, Chrome Web Store SaaS acquisition intelligence, Steam Games revenue & "
         "review mining, Apple App Store review intelligence, and Global Football confirmed XI lineup shocks."
     ),
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+    allow_headers=["*"],
+    expose_headers=["MCP-Protocol-Version", "Mcp-Session-Id"],
 )
 
 # Simple in-memory TTL cache to keep RapidAPI latency low & protect upstream endpoints
@@ -78,8 +89,8 @@ async def root():
     <style>body{font-family:Inter,system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;color:#0f172a;line-height:1.6}
     h1{margin-bottom:4px} .card{border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;margin:10px 0}
     code{background:#f1f5f9;padding:2px 6px;border-radius:5px;font-size:13px}</style></head>
-    <body><h1>MarketPulse &amp; Arbitrage Intelligence API Hub</h1>
-    <p>6 live JSON intelligence APIs ready for RapidAPI. Interactive Swagger UI: <a href="/docs">/docs</a> • OpenAPI 3.0 Spec: <a href="/openapi.json">/openapi.json</a></p>
+    <body><h1>MarketPulse &amp; Arbitrage Intelligence API &amp; MCP Hub</h1>
+    <p>6 live JSON intelligence APIs ready for RapidAPI &amp; Hosted MCP (Claude / Cursor / Windsurf). Swagger UI: <a href="/docs">/docs</a> • OpenAPI: <a href="/openapi.json">/openapi.json</a> • MCP Endpoint: <a href="/mcp">/mcp</a> • MCP Server Card: <a href="/.well-known/mcp/server-card.json">/.well-known/mcp/server-card.json</a></p>
     <div class="card"><strong>1. Prediction Market Arbitrage:</strong> <code>GET /v1/polymarket-kalshi/arbitrage</code></div>
     <div class="card"><strong>2. Shopify App Store Pain-Point Intel:</strong> <code>GET /v1/shopify-apps/intel?query=wholesale&amp;limit=5</code></div>
     <div class="card"><strong>3. Chrome Web Store SaaS Intel:</strong> <code>GET /v1/chrome-extensions/intel?query=shopify&amp;limit=5</code></div>
@@ -367,3 +378,70 @@ async def get_chrome_ext_intel(
 
     payload = {"ok": True, "cached": False, "query": query, "count": len(exts_out), "extensions": exts_out}
     return _cache_set(ck, payload, ttl_sec=300)
+
+
+# ---------------------------------------------------------------------------
+# Hosted Streamable HTTP MCP Server (/mcp)
+# ---------------------------------------------------------------------------
+async def _mcp_arbitrage(args: dict[str, Any]):
+    return await get_prediction_arbitrage(
+        max_markets=max(25, min(400, int(args.get("max_markets", 120)))),
+        min_divergence_pct=float(args.get("min_divergence_pct", 1.0)),
+        search=str(args.get("search", "")),
+        category=str(args.get("category", "all")),
+    )
+
+
+async def _mcp_shopify(args: dict[str, Any]):
+    return await get_shopify_app_intel(
+        query=str(args.get("query", "wholesale pricing")),
+        limit=max(1, min(10, int(args.get("limit", 4)))),
+    )
+
+
+async def _mcp_chrome(args: dict[str, Any]):
+    return await get_chrome_ext_intel(
+        query=str(args.get("query", "shopify spy")),
+        limit=max(1, min(10, int(args.get("limit", 4)))),
+    )
+
+
+async def _mcp_steam(args: dict[str, Any]):
+    return await get_steam_intel(
+        query=str(args.get("query", "roguelike")),
+        app_id=str(args.get("app_id", "")),
+        limit=max(1, min(10, int(args.get("limit", 4)))),
+        country=str(args.get("country", "us")),
+        max_reviews=25,
+    )
+
+
+async def _mcp_appstore(args: dict[str, Any]):
+    return await get_appstore_intel(
+        query=str(args.get("query", "habit tracker")),
+        chart=str(args.get("chart", "")),
+        country=str(args.get("country", "us")),
+        limit=max(1, min(10, int(args.get("limit", 4)))),
+    )
+
+
+async def _mcp_football(args: dict[str, Any]):
+    return await get_football_lineup_shock(
+        leagues=str(args.get("leagues", "eng.1,esp.1,ita.1,ger.1,uefa.champions")),
+        date=str(args.get("date", "today")),
+        limit=max(1, min(25, int(args.get("limit", 10)))),
+    )
+
+
+app.include_router(
+    create_mcp_router(
+        {
+            "get_polymarket_kalshi_arbitrage": _mcp_arbitrage,
+            "analyze_shopify_app_pain_points": _mcp_shopify,
+            "analyze_chrome_extension_saas": _mcp_chrome,
+            "analyze_steam_game_pain_points": _mcp_steam,
+            "analyze_apple_app_store_pain_points": _mcp_appstore,
+            "get_football_lineup_shock": _mcp_football,
+        }
+    )
+)

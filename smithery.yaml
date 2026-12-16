@@ -1,0 +1,13 @@
+runtime: "container"
+build:
+  dockerfile: "Dockerfile"
+  dockerBuildPath: "."
+startCommand:
+  type: "http"
+  configSchema:
+    type: "object"
+    properties:
+      apiKey:
+        type: "string"
+        title: "MarketPulse Pro API Key (Optional)"
+        description: "Optional Polar.sh $19/mo Pro key for unlimited calls. Leave empty for 5 free calls/day."
