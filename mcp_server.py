@@ -268,14 +268,14 @@ async def _validate_polar_key(key: str) -> bool:
         async with httpx.AsyncClient(timeout=8.0) as client:
             res = await client.post(
                 POLAR_VALIDATE_URL,
-                json={"key": key, "organization_id": POLAR_ORG_ID},
+                json={"key": key, "organization_id": POLAR_ORG_ID, "benefit_id": "8b8792e0-1d4b-4560-ba6a-250185b80c14"},  # only this product's keys
                 headers={"Accept": "application/json"},
             )
             ok = False
             if res.status_code == 200:
                 data = res.json()
                 status = str(data.get("status") or "").lower()
-                ok = status in ("granted", "active") or bool(data.get("id"))
+                ok = status == "granted"
     except Exception:
         ok = False
     if len(_KEY_CACHE) > 500:
