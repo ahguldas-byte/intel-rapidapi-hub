@@ -309,6 +309,14 @@ def _rpc_err(req_id: Any, code: int, message: str) -> dict[str, Any]:
 def create_mcp_router(handlers: dict[str, Callable[..., Awaitable[Any]]]) -> APIRouter:
     router = APIRouter()
 
+    @router.get("/mcp/.well-known/glama.json", include_in_schema=False)
+    @router.get("/.well-known/glama.json", include_in_schema=False)
+    async def glama_claim():
+        return {
+            "$schema": "https://glama.ai/mcp/schemas/connector.json",
+            "claim": "glama_claim_OJg8BQpeaKx7ubuSyuE5b-4YQk8j9H-k",
+        }
+
     @router.get("/.well-known/mcp/server-card.json", include_in_schema=False)
     async def mcp_server_card():
         return {
